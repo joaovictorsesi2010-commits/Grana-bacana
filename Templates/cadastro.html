@@ -3,7 +3,7 @@
 <!--Define o idioma da página como português do Brasil e a direção do texto como esquerda para direita.-->
 <html lang="pt-br" dir="ltr">
 
-<!--Inicia a área de configurações da página-->
+<!--Inicia a área de configurações da página.-->
 <head>
     <!--Permite utilizar caracteres especiais, como ç e acentos.-->
     <meta charset="UTF-8">
@@ -28,7 +28,7 @@
         <!--Exibe o título principal da página.-->
         <h2>Cadastro</h2>
         <!--Exibe um pequeno texto abaixo do título.-->
-        <p class="subtitulo">Acesse sua conta</p>
+        <p class="subtitulo">Crie sua conta</p>
 
         <!--Busca as mensagens temporárias enviadas pelo Flask, incluindo suas categorias.-->
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -91,7 +91,6 @@
                     <!--Cria um campo numérico para informar o valor da diária.-->
                     <input type="number" id="Vdiaria" name="Vdiaria" placeholder="Valor da diária" required>
                 </div>
-
                 <!--Agrupa o ícone e o campo de quantidade mínima de pacotes.-->
                 <div class="campo">
                     <!--Reserva o espaço onde será colocado o ícone do campo.-->
@@ -114,6 +113,8 @@
         <!--Encerra o formulário.-->
         </form>
     <!--Encerra a área principal de cadastro.-->
+    <p class="login">Já tem cadastro?<a href="{{ url_for('pagina_login') }}"> Faça login</a>
+</p>
     </main>
 <!--Encerra o conteúdo da página.-->
 </body>
