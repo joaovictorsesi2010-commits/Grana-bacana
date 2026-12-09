@@ -1,0 +1,235 @@
+
+/*Importa a fonte utilizada no site*/
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap');
+
+/*Guarda as cores do site em variáveis para facilitar alterações*/
+:root {
+    --azul-escuro: #0B1F3B; /*Cor azul mais escura*/
+    --azul-marinho: #123A63; /*Cor utilizada nos botões e títulos*/
+    --azul-medio: #2F5D8C; /*Cor azul intermediária*/
+    --azul-claro: #C9D6E5; /*Cor azul clara*/
+    --azul-bebe: #F0FBFF; /*Cor de fundo da área de login*/
+}
+
+/*Configura a fonte padrão da página*/
+html {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif; /*Define a fonte principal e as alternativas*/
+}
+
+/*Configura o corpo da página*/
+body {
+    margin: 0; /*Remove as margens padrão do navegador*/
+    min-height: 100vh; /*Faz a página ocupar pelo menos a altura da tela*/
+}
+
+/*Organiza as duas partes principais da página*/
+main {
+    width: 100%; /*Faz a área principal ocupar toda a largura*/
+    min-height: 100vh; /*Faz a área principal ocupar toda a altura da tela*/
+    display: flex; /*Coloca as duas partes uma ao lado da outra*/
+}
+
+/*Configura o lado esquerdo da página*/
+.lado-ilustracao {
+    width: 51%; /*Define a largura da área da ilustração*/
+    min-height: 100vh; /*Faz a área ocupar toda a altura da tela*/
+    background-image: url("../Uploads/background.png"); /*Adiciona a imagem decorativa de fundo*/
+    background-size: cover; /*Faz a imagem preencher toda a área*/
+    background-position: center; /*Centraliza a imagem*/
+    background-repeat: no-repeat; /*Evita que a imagem se repita*/
+}
+
+/*Configura o lado direito da página*/
+.lado-login {
+    width: 49%; /*Define a largura da área de login*/
+    min-height: 100vh; /*Faz a área ocupar toda a altura da tela*/
+    background-color: var(--azul-bebe); /*Define o fundo azul bem claro*/
+    display: flex; /*Organiza os elementos com Flexbox*/
+    flex-direction: column; /*Coloca os elementos um abaixo do outro*/
+    align-items: center; /*Centraliza os elementos horizontalmente*/
+    padding: 20px; /*Adiciona um espaço interno*/
+    box-sizing: border-box; /*Inclui o padding dentro da largura total*/
+}
+
+/*Organiza a área da logo*/
+header {
+    display: flex; /*Permite alinhar a logo*/
+    justify-content: center; /*Centraliza a logo*/
+}
+
+/*Define o tamanho da logo*/
+.logo {
+    width: 210px; /*Define a largura da imagem*/
+    height: 110px; /*Define a altura da imagem*/
+    object-fit: contain; /*Mantém a proporção original da logo*/
+}
+
+/*Configura o título Login*/
+h2 {
+    text-align: center; /*Centraliza o texto*/
+    color: var(--azul-marinho); /*Define a cor azul do título*/
+    font-size: 20px; /*Define o tamanho da letra*/
+    margin: 0; /*Remove as margens padrão*/
+}
+
+/*Configura o subtítulo*/
+.subtitulo {
+    text-align: center; /*Centraliza o texto*/
+    color: #8999A8; /*Define uma cor cinza azulada*/
+    font-size: 10px; /*Define o tamanho da letra*/
+    margin: 2px 0 28px; /*Define o espaço ao redor do subtítulo*/
+}
+
+/*Configura o formulário*/
+form {
+    width: 85%; /*Define a largura do formulário*/
+    display: flex; /*Organiza os campos e o botão*/
+    flex-direction: column; /*Coloca os elementos um abaixo do outro*/
+    gap: 20px; /*Define o espaço entre os campos*/
+    flex: 1; /*Permite que o formulário ocupe o espaço disponível*/
+}
+
+/*Configura os campos de e-mail e senha*/
+.campo {
+    width: 100%; /*Faz o campo ocupar toda a largura do formulário*/
+    height: 34px; /*Define a altura do campo*/
+    display: flex; /*Alinha o ícone e o texto*/
+    align-items: center; /*Centraliza os elementos verticalmente*/
+    border: 1px solid #D5DDE3; /*Adiciona uma borda cinza clara*/
+    border-radius: 6px; /*Arredonda os cantos*/
+    background-color: var(--azul-bebe); /*Mantém o mesmo fundo da página*/
+    padding: 0 7px; /*Adiciona espaço nas laterais*/
+    box-sizing: border-box; /*Inclui o padding dentro da largura*/
+}
+
+/*Configura os ícones dos campos*/
+.campo img {
+    width: 16px; /*Define a largura do ícone*/
+    height: 16px; /*Define a altura do ícone*/
+    object-fit: contain; /*Mantém a proporção da imagem*/
+    margin-right: 8px; /*Adiciona espaço entre o ícone e o campo*/
+}
+
+/*Configura o ícone de mostrar senha*/
+.campo .olho {
+    margin-left: 8px; /*Adiciona espaço antes do ícone*/
+    margin-right: 0; /*Remove o espaço do lado direito*/
+}
+
+/*Configura os campos de texto*/
+input {
+    width: 100%; /*Faz o campo de texto ocupar o espaço disponível*/
+    min-width: 0; /*Evita que o campo ultrapasse o limite*/
+    border: none; /*Remove a borda padrão*/
+    outline: none; /*Remove o contorno ao clicar*/
+    background: transparent; /*Deixa o fundo transparente*/
+    font-family: "Plus Jakarta Sans", Arial, sans-serif; /*Utiliza a fonte do site*/
+    font-size: 10px; /*Define o tamanho da letra*/
+    color: var(--azul-escuro); /*Define a cor do texto digitado*/
+}
+
+/*Configura o texto de exemplo dos campos*/
+input::placeholder {
+    color: #8999A8; /*Define a cor do texto de exemplo*/
+}
+
+/*Configura o botão Entrar*/
+button {
+    width: 80%; /*Faz o botão ficar um pouco menor que os campos*/
+    height: 34px; /*Define a altura do botão*/
+    align-self: center; /*Centraliza o botão*/
+    margin-top: auto; /*Empurra o botão para a parte inferior do formulário*/
+    border: none; /*Remove a borda padrão*/
+    border-radius: 5px; /*Arredonda os cantos*/
+    background-color: var(--azul-marinho); /*Define o fundo azul do botão*/
+    color: white; /*Define a cor do texto*/
+    font-family: "Plus Jakarta Sans", Arial, sans-serif; /*Utiliza a fonte do site*/
+    font-size: 11px; /*Define o tamanho da letra*/
+    cursor: pointer; /*Muda o cursor ao passar pelo botão*/
+}
+
+/*Altera a cor do botão quando o mouse passa por cima*/
+button:hover {
+    background-color: var(--azul-medio); /*Deixa o botão um pouco mais claro*/
+}
+
+/*Configura a mensagem de cadastro*/
+.cadastro {
+    font-size: 10px; /*Define o tamanho da letra*/
+    color: var(--azul-escuro); /*Define a cor do texto*/
+    margin: 10px 0 0; /*Adiciona espaço acima da mensagem*/
+}
+
+/*Configura o link Cadastre-se*/
+.cadastro a {
+    color: var(--azul-marinho); /*Define a cor do link*/
+    font-weight: 700; /*Deixa o texto em negrito*/
+    text-decoration: none; /*Remove o sublinhado*/
+    margin-left: 3px; /*Adiciona um pequeno espaço antes do link*/
+}
+
+/*Adiciona um efeito ao passar o mouse no link*/
+.cadastro a:hover {
+    text-decoration: underline; /*Mostra o sublinhado*/
+}
+
+/*Configura as mensagens enviadas pelo Flask*/
+.flash {
+    width: 85%; /*Define a largura da área das mensagens*/
+    text-align: center; /*Centraliza o texto*/
+    font-size: 10px; /*Define o tamanho da letra*/
+    margin-bottom: 12px; /*Adiciona espaço abaixo das mensagens*/
+}
+
+/*Configura a aparência das mensagens*/
+.mensagem {
+    padding: 8px; /*Adiciona espaço interno*/
+    border-radius: 5px; /*Arredonda os cantos*/
+    color: #B00020; /*Define a cor do texto de erro*/
+}
+
+
+/*Configura a área das mensagens*/
+.flash {
+    /*Define a largura da área das mensagens*/
+    width: 85%;
+    /*Centraliza o texto*/
+    text-align: center;
+    /*Define o tamanho da letra*/
+    font-size: 10px;
+    /*Adiciona espaço abaixo das mensagens*/
+    margin-bottom: 12px;
+}
+
+/*Configura cada mensagem*/
+.mensagem {
+    /*Adiciona espaço interno*/
+    padding: 9px;
+    /*Arredonda os cantos*/
+    border-radius: 5px;
+    /*Separa mensagens diferentes*/
+    margin-bottom: 5px;
+    /*Considera o espaço interno na largura*/
+    box-sizing: border-box;
+}
+
+/*Configura as mensagens de sucesso*/
+.mensagem.sucesso {
+    /*Define o fundo verde claro*/
+    background-color: #E2F3E9;
+    /*Define o texto verde escuro*/
+    color: #246B45;
+    /*Adiciona uma borda verde clara*/
+    border: 1px solid #B8DEC8;
+}
+
+/*Configura as mensagens de erro*/
+.mensagem.erro {
+    /*Define o fundo vermelho claro*/
+    background-color: #FCE8E8;
+    /*Define o texto vermelho escuro*/
+    color: #A52A2A;
+    /*Adiciona uma borda vermelha clara*/
+    border: 1px solid #F0C2C2;
+}
+
