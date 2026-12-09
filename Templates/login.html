@@ -1,0 +1,107 @@
+
+<!--Indica que o documento utiliza HTML5-->
+<!DOCTYPE html>
+<!--Define o idioma da página como português do Brasil e a direção do texto da esquerda para a direita-->
+<html lang="pt-br" dir="ltr">
+<!--Inicia a área de configurações da página-->
+<head>
+    <!--Permite utilizar caracteres especiais, como acentos-->
+    <meta charset="UTF-8">
+    <!--Ajusta a página para diferentes tamanhos de tela-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--Define o título que aparece na aba do navegador-->
+    <title>Login - Grana Bacana</title>
+
+    <!--Conecta o arquivo CSS responsável pela aparência da página-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+<!--Finaliza a área de configurações-->
+</head>
+<!--Inicia o corpo da página, onde ficam os elementos visíveis-->
+<body>
+
+    <!--Agrupa as duas partes principais da página-->
+    <main>
+
+        <!--Cria a parte esquerda da página, que receberá a imagem de fundo pelo CSS-->
+        <div class="lado-ilustracao"></div>
+
+        <!--Cria a parte direita da página, onde ficará o formulário de login-->
+        <div class="lado-login">
+
+            <!--Agrupa a logo da página-->
+            <header>
+                <!--Exibe a logo do Grana Bacana e apresenta um texto alternativo-->
+                <img class="logo" src="{{ url_for('static', filename='uploads/logo.png') }}" alt="Logo Grana Bacana">
+            <!--Finaliza o cabeçalho-->
+            </header>
+
+            <!--Exibe o título principal da página-->
+            <h2>Login</h2>
+            <!--Exibe um texto abaixo do título-->
+            <p class="subtitulo">Acesse sua conta</p>
+
+            <!--Verifica se existem mensagens enviadas pelo Flask para mostrar na página-->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                <!--Verifica se alguma mensagem foi encontrada-->
+                {% if messages %}
+                    <!--Agrupa as mensagens para facilitar a organização pelo CSS-->
+                    <div class="flash">
+                        <!--Percorre todas as mensagens recebidas e separa sua categoria e seu conteúdo-->
+                        {% for category, message in messages %}
+                            <!--Exibe cada mensagem com sua categoria, permitindo personalizar sua aparência no CSS-->
+                            <div class="mensagem {{ category }}">{{ message }}</div>
+                        <!--Finaliza a repetição das mensagens-->
+                        {% endfor %}
+                    <!--Finaliza a área das mensagens-->
+                    </div>
+                <!--Finaliza a condição-->
+                {% endif %}
+            <!--Finaliza o bloco que recebe as mensagens do Flask-->
+            {% endwith %}
+
+            <!--Cria o formulário e envia os dados para a rota pagina_login usando o método POST-->
+            <form action="{{ url_for('pagina_login') }}" method="POST">
+
+                <!--Agrupa o ícone e o campo de e-mail-->
+                <div class="campo">
+                    <!--Exibe o ícone de e-mail-->
+                    <img src="{{ url_for('static', filename='uploads/Icone-de-email.png') }}" alt="">
+                    <!--Cria o campo para digitar o e-mail do usuário-->
+                    <input type="email" id="email" name="email" placeholder="E-mail" required>
+                <!--Finaliza o campo de e-mail-->
+                </div>
+
+                <!--Agrupa o ícone e o campo de senha-->
+                <div class="campo">
+                    <!--Exibe o ícone de cadeado-->
+                    <img src="{{ url_for('static', filename='uploads/Icone-de-cadeado.png') }}" alt="">
+                    <!--Cria o campo para digitar a senha do usuário-->
+                    <input type="password" id="senha" name="senha" placeholder="Senha" required>
+                <!--Finaliza o campo de senha-->
+                </div>
+
+                <!--Cria o botão que envia os dados do formulário-->
+                <button type="submit">Entrar</button>
+
+            <!--Finaliza o formulário de login-->
+            </form>
+
+            <!--Exibe uma mensagem para quem ainda não possui cadastro-->
+            <p class="cadastro">
+                <!--Texto que aparece antes do link de cadastro-->
+                Não tem cadastro?
+                <!--Cria um link que leva o usuário para a página de cadastro-->
+                <a href="{{ url_for('pagina_cadastro') }}">Cadastre-se</a>
+            <!--Finaliza o parágrafo-->
+            </p>
+
+        <!--Finaliza a parte direita da página-->
+        </div>
+
+    <!--Finaliza a área principal-->
+    </main>
+
+<!--Finaliza o corpo da página-->
+</body>
+<!--Finaliza o documento HTML-->
+</html>
