@@ -12,7 +12,7 @@ app = Flask(__name__, static_folder='Static', template_folder='Templates', stati
 app.config['SECRET_KEY'] = '****'
 
 host = "localhost"
-database = r"C:\Users\Aluno\Downloads\bolso-em-dia2-main (1)\Projeto-Solo-J\BANCO.FDB"
+database = r"C:\Users\Cliente\Downloads\Grana-bacana-main\Grana-bacana-main\BANCO.FDB"
 user = "sysdba"
 #Define a senha utilizada para acessar o banco de dados.
 password = "sysdba"
@@ -93,6 +93,7 @@ def pagina_cadastro():
             flash('Cadastro realizado com sucesso', 'success')
 
             #Guarda algumas informações do usuário na sessão.
+            #A senha não é armazenada na sessão por segurança.
             session['informacoes'] = {
                 'nome': nome,
                 'email': email
@@ -117,6 +118,118 @@ def pagina_cadastro():
     #Caso o usuário apenas acesse a página, sem enviar o formulário,
     #carrega o arquivo cadastro.html.
     return render_template('cadastro.html')
+
+
+#Cria a rota de login
+@app.route('/login', methods=['GET', 'POST'])
+#Define a função de login
+def pagina_login():
+
+    #Verifica se o formulário foi enviado
+    if request.method == 'POST':
+
+        #Recebe os dados do formulário
+        email = request.form['email']
+        senha = request.form['senha']
+
+        #Verifica se os campos foram preenchidos
+        if email == '' or senha == '':
+            flash('Preencha todos os campos.', 'erro')
+            return render_template('login.html')
+
+        try:
+            #Conecta ao banco de dados
+            conexao = fdb.connect(
+                host="localhost",
+                database="CAMINHO_DO_SEU_BANCO.FDB",
+                user="sysdba",
+                password="SUA_SENHA"
+            )
+
+            #Cria o cursor
+            cursor = conexao.cursor()
+
+            try:
+                #Busca o usuário pelo e-mail
+                cursor.execute("""
+                    SELECT ID_USUARIO, SENHA, STATUS, TENTATIVAS
+                    FROM USUARIO
+                    WHERE EMAIL = ?
+                """, (email,))
+
+                #Guarda os dados encontrados
+                usuario = cursor.fetchone()
+
+                #Verifica se o usuário existe e está ativo
+                if usuario and usuario[2] == 1:
+
+                    #Confere se a senha está correta
+                    if check_password_hash(usuario[1], senha):
+
+                        #Zera as tentativas
+                        cursor.execute("""
+                            UPDATE USUARIO
+                            SET TENTATIVAS = 0
+                            WHERE ID_USUARIO = ?
+                        """, (usuario[0],))
+
+                        #Salva as alterações
+                        conexao.commit()
+
+                        #Guarda o ID do usuário na sessão
+                        session['id_usuario'] = usuario[0]
+
+                        #Vai para a página inicial
+                        return redirect(url_for('pagina_inicio'))
+
+                    else:
+                        #Adiciona uma tentativa
+                        tentativas = usuario[3] + 1
+
+                        #Verifica se chegou a três tentativas
+                        if tentativas >= 3:
+
+                            #Bloqueia a conta
+                            cursor.execute("""
+                                UPDATE USUARIO
+                                SET TENTATIVAS = 3, STATUS = 0
+                                WHERE ID_USUARIO = ?
+                            """, (usuario[0],))
+
+                            #Exibe a mensagem de bloqueio
+                            flash('Conta bloqueada após 3 tentativas.', 'erro')
+
+                        else:
+                            #Atualiza as tentativas
+                            cursor.execute("""
+                                UPDATE USUARIO
+                                SET TENTATIVAS = ?
+                                WHERE ID_USUARIO = ?
+                            """, (tentativas, usuario[0]))
+
+                            #Exibe a mensagem de erro
+                            flash('E-mail ou senha incorretos.', 'erro')
+
+                        #Salva as alterações
+                        conexao.commit()
+
+                else:
+                    #Informa que o usuário não existe ou está bloqueado
+                    flash('E-mail ou senha incorretos ou conta bloqueada.', 'erro')
+
+            #Fecha o cursor e a conexão mesmo se acontecer um erro
+            finally:
+                cursor.close()
+                conexao.close()
+
+        #Caso aconteça algum erro
+        except Exception:
+            #Exibe uma mensagem de erro
+            flash('Não foi possível realizar o login. Tente novamente.', 'erro')
+
+    #Abre a página de login
+    return render_template('login.html')
+
 
 
 #Verifica se o arquivo está sendo executado diretamente.
