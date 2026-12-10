@@ -138,16 +138,8 @@ def pagina_login():
             return render_template('login.html')
 
         try:
-            #Conecta ao banco de dados
-            conexao = fdb.connect(
-                host="localhost",
-                database="CAMINHO_DO_SEU_BANCO.FDB",
-                user="sysdba",
-                password="SUA_SENHA"
-            )
-
-            #Cria o cursor
-            cursor = conexao.cursor()
+            #Cria o cursor utilizando a conexão existente
+            cursor = con.cursor()
 
             try:
                 #Busca o usuário pelo e-mail
@@ -174,7 +166,7 @@ def pagina_login():
                         """, (usuario[0],))
 
                         #Salva as alterações
-                        conexao.commit()
+                        con.commit()
 
                         #Guarda o ID do usuário na sessão
                         session['id_usuario'] = usuario[0]
@@ -211,16 +203,15 @@ def pagina_login():
                             flash('E-mail ou senha incorretos.', 'erro')
 
                         #Salva as alterações
-                        conexao.commit()
+                        con.commit()
 
                 else:
                     #Informa que o usuário não existe ou está bloqueado
                     flash('E-mail ou senha incorretos ou conta bloqueada.', 'erro')
 
-            #Fecha o cursor e a conexão mesmo se acontecer um erro
+            #Fecha o cursor mesmo se acontecer um erro
             finally:
                 cursor.close()
-                conexao.close()
 
         #Caso aconteça algum erro
         except Exception:
